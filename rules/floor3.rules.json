@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "floorId": "floor-3",
+  "floorNumber": 3,
+  "label": "3rd Floor",
+  "rules": {
+    "defaultBackgroundCategory": "walkable",
+    "defaultForegroundCategory": "wall",
+    "npcRule": "solid",
+    "obstacleRule": "solid",
+    "wallWrap": false,
+    "customSpawn": null,
+    "tileCategories": {
+      "7:2:9": "walkable",
+      "5:24:15": "npc",
+      "5:24:3": "npc",
+      "5:2:12": "staircase"
+    },
+    "coordOverrides": {
+      "5,5": "wall",
+      "4,5": "wall",
+      "3,5": "wall",
+      "2,5": "wall",
+      "1,5": "wall",
+      "0,5": "wall",
+      "7,4": "wall",
+      "6,4": "wall",
+      "5,6": "wall",
+      "2,6": "wall",
+      "5,7": "obstacle",
+      "3,8": "obstacle",
+      "4,8": "obstacle",
+      "2,7": "obstacle",
+      "3,7": "obstacle",
+      "4,7": "obstacle",
+      "11,9": "obstacle",
+      "10,8": "obstacle",
+      "10,7": "obstacle",
+      "10,6": "obstacle",
+      "10,5": "obstacle",
+      "10,4": "wall",
+      "8,3": "wall",
+      "7,3": "wall",
+      "9,3": "wall",
+      "10,3": "wall",
+      "5,4": "obstacle"
+    },
+    "npcDialogues": {
+      "6,5": {
+        "interactable": true,
+        "name": "Stall Owner",
+        "text": "Hungry? Drop by for a quick meal at Floor 3! The stall owner is always ready to serve students looking for a bite between classes."
+      },
+      "0,8": {
+        "interactable": true,
+        "name": "Random Girl",
+        "text": "Did you seriously just ate my apple that I just bought?"
+      }
+    },
+    "collectibles": {
+      "6,6": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "10,9": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "0,9": {
+        "points": 10,
+        "respawnMode": "default"
+      }
+    },
+    "collectibleRespawnEnabled": true,
+    "collectibleRespawnDelaySec": 30,
+    "barrelPuzzles": [],
+    "resetTargets": {}
+  }
+}

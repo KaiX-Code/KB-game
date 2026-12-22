@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "floors": [
+    {
+      "id": "ground",
+      "floorNumber": 0,
+      "label": "Ground Floor",
+      "fileName": "map/groundfloor.tilemap.json",
+      "rulesFile": "rules/groundfloor.rules.json"
+    },
+    {
+      "id": "floor-1",
+      "floorNumber": 1,
+      "label": "1st Floor",
+      "fileName": "map/floor1.tilemap.json",
+      "rulesFile": "rules/floor1.rules.json"
+    },
+    {
+      "id": "floor-2",
+      "floorNumber": 2,
+      "label": "2nd Floor",
+      "fileName": "map/floor2.tilemap.json",
+      "rulesFile": "rules/floor2.rules.json"
+    },
+    {
+      "id": "floor-3",
+      "floorNumber": 3,
+      "label": "3rd Floor",
+      "fileName": "map/floor3.tilemap.json",
+      "rulesFile": "rules/floor3.rules.json"
+    },
+    {
+      "id": "floor-4",
+      "floorNumber": 4,
+      "label": "4th Floor",
+      "fileName": "map/floor4.tilemap.json",
+      "rulesFile": "rules/floor4.rules.json"
+    },
+    {
+      "id": "floor-8",
+      "floorNumber": 8,
+      "label": "8th Floor",
+      "fileName": "map/floor8.tilemap.json",
+      "rulesFile": "rules/floor8.rules.json"
+    }
+  ]
+}

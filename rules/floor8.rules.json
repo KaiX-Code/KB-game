@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "floorId": "floor-8",
+  "floorNumber": 8,
+  "label": "8th Floor",
+  "rules": {
+    "defaultBackgroundCategory": "walkable",
+    "defaultForegroundCategory": "wall",
+    "npcRule": "solid",
+    "obstacleRule": "solid",
+    "wallWrap": false,
+    "customSpawn": {
+      "x": 23,
+      "y": 22
+    },
+    "tileCategories": {
+      "18:1:12": "staircase",
+      "18:1:13": "staircase",
+      "18:1:14": "staircase",
+      "18:4:0": "walkable",
+      "18:4:2": "walkable",
+      "18:3:1": "walkable",
+      "18:5:2": "walkable",
+      "18:3:2": "walkable",
+      "18:4:1": "walkable",
+      "18:3:0": "walkable",
+      "18:1:4": "walkable",
+      "18:3:13": "obstacle",
+      "18:1:1": "walkable",
+      "18:24:6": "npc",
+      "18:24:9": "npc",
+      "18:8:10": "obstacle",
+      "18:5:9": "obstacle",
+      "18:22:10": "obstacle",
+      "18:19:10": "obstacle",
+      "18:18:10": "obstacle",
+      "18:20:10": "obstacle",
+      "18:19:9": "obstacle",
+      "18:18:8": "obstacle",
+      "18:18:9": "obstacle",
+      "18:19:8": "obstacle",
+      "18:20:9": "obstacle",
+      "18:20:8": "obstacle",
+      "18:21:10": "obstacle",
+      "18:22:8": "obstacle",
+      "18:12:6": "obstacle",
+      "18:12:7": "obstacle",
+      "18:11:7": "obstacle",
+      "18:11:6": "obstacle",
+      "18:22:9": "obstacle",
+      "18:10:6": "obstacle",
+      "18:10:7": "obstacle",
+      "18:10:8": "obstacle",
+      "18:9:8": "obstacle",
+      "18:9:6": "obstacle",
+      "18:8:6": "obstacle",
+      "18:8:8": "obstacle",
+      "18:26:1": "obstacle",
+      "18:23:4": "obstacle",
+      "18:10:9": "obstacle",
+      "18:5:13": "wall",
+      "18:6:13": "wall",
+      "18:4:13": "wall",
+      "18:0:5": "wall",
+      "18:1:5": "wall",
+      "18:2:3": "wall",
+      "18:0:4": "wall",
+      "18:9:10": "obstacle"
+    },
+    "coordOverrides": {
+      "19,0": "wall",
+      "20,0": "wall",
+      "21,0": "wall",
+      "23,21": "walkable",
+      "10,7": "wall",
+      "10,8": "wall",
+      "9,7": "wall",
+      "1,24": "wall",
+      "25,20": "wall",
+      "20,19": "wall"
+    },
+    "npcDialogues": {
+      "3,0": {
+        "interactable": true,
+        "name": "FGO",
+        "text": "The Faculty General Office is where students can seek assistance with faculty-related administrative and academic matters."
+      },
+      "14,22": {
+        "interactable": true,
+        "name": "Random dude",
+        "text": ""
+      }
+    },
+    "collectibles": {
+      "2,22": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "11,22": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "19,24": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "10,17": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "7,12": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "3,5": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "12,4": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "19,18": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "25,14": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "15,11": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "21,6": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "17,0": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "8,2": {
+        "points": 10,
+        "respawnMode": "default"
+      }
+    },
+    "collectibleRespawnEnabled": true,
+    "collectibleRespawnDelaySec": 30,
+    "barrelPuzzles": [
+      {
+        "id": "area-1",
+        "name": "Area #1",
+        "barrelStart": null,
+        "targetTile": null,
+        "zoneTiles": {},
+        "completionTitle": "Puzzle Solved!",
+        "completionMessage": "You pushed the barrel into place. Nice work!"
+      }
+    ],
+    "resetTargets": {}
+  }
+}

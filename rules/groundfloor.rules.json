@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "floorId": "ground",
+  "floorNumber": 0,
+  "label": "Ground Floor",
+  "rules": {
+    "defaultBackgroundCategory": "walkable",
+    "defaultForegroundCategory": "wall",
+    "npcRule": "solid",
+    "obstacleRule": "solid",
+    "wallWrap": false,
+    "customSpawn": null,
+    "tileCategories": {
+      "22:0:12": "staircase",
+      "22:0:13": "staircase",
+      "22:0:14": "staircase",
+      "22:8:4": "wall",
+      "22:8:3": "wall",
+      "22:8:5": "wall",
+      "22:9:5": "wall",
+      "22:22:9": "obstacle",
+      "22:10:5": "wall",
+      "22:10:4": "wall",
+      "22:10:3": "wall",
+      "22:9:3": "wall",
+      "22:24:6": "npc",
+      "22:9:7": "walkable",
+      "22:1:1": "walkable",
+      "22:15:12": "obstacle",
+      "19:10:5": "wall",
+      "19:10:3": "wall",
+      "19:9:3": "wall",
+      "19:10:4": "wall",
+      "19:9:7": "walkable",
+      "19:1:1": "walkable",
+      "19:9:5": "wall",
+      "19:8:5": "wall",
+      "19:8:4": "wall",
+      "19:8:3": "wall",
+      "19:15:12": "obstacle",
+      "19:22:9": "obstacle",
+      "19:24:6": "npc",
+      "19:24:0": "npc",
+      "26:10:6": "walkable",
+      "26:11:6": "walkable",
+      "19:0:13": "staircase",
+      "19:0:14": "staircase",
+      "19:0:12": "staircase",
+      "19:1:2": "wall",
+      "28:10:14": "obstacle",
+      "28:10:13": "obstacle",
+      "28:2:13": "obstacle",
+      "28:1:13": "obstacle",
+      "28:2:14": "obstacle",
+      "28:1:14": "obstacle",
+      "19:18:8": "obstacle",
+      "19:19:8": "obstacle",
+      "19:20:8": "obstacle",
+      "19:18:9": "obstacle",
+      "19:19:9": "obstacle",
+      "19:20:9": "obstacle",
+      "19:18:10": "obstacle",
+      "19:19:10": "obstacle",
+      "19:20:10": "obstacle",
+      "19:8:6": "wall",
+      "19:8:7": "wall",
+      "19:8:8": "wall",
+      "19:9:8": "wall",
+      "19:10:8": "wall",
+      "19:10:7": "wall",
+      "19:10:6": "wall",
+      "19:9:6": "wall",
+      "23:43:18": "obstacle",
+      "23:44:18": "obstacle",
+      "23:45:18": "obstacle",
+      "19:24:2": "wall",
+      "19:23:5": "wall",
+      "19:2:1": "wall"
+    },
+    "coordOverrides": {
+      "20,32": "puzzle_reset",
+      "12,23": "walkable"
+    },
+    "npcDialogues": {
+      "8,23": {
+        "interactable": true,
+        "name": "Division of Finance",
+        "text": "Have questions about your tuition fees or payments? The Division of Finance assists students with fee payments, outstanding balances, and other financial enquiries."
+      },
+      "8,3": {
+        "interactable": true,
+        "name": "DACE",
+        "text": "Planning to join UTAR or transfer credits from another institution? DACE assists with admission applications, entry requirements, and credit transfer enquiries."
+      },
+      "19,6": {
+        "interactable": true,
+        "name": "DPP",
+        "text": "Interested in joining UTAR? The Division of Programme Promotion (DPP) helps prospective students explore UTAR's academic programmes, admission opportunities, scholarships, and campus activities."
+      },
+      "17,32": {
+        "interactable": true,
+        "name": "DEAS",
+        "text": "Need help with examination or academic matters? DEA assists students with examination arrangements, academic records, results, and other academic administrative enquiries."
+      },
+      "28,3": {
+        "interactable": true,
+        "name": "Random Guy",
+        "text": "You want to know where the toilet is? I don't know, I just did it on the right side of the river."
+      },
+      "32,9": {
+        "interactable": true,
+        "name": "TCLI",
+        "text": "Interested in Malaysia's history and social development? The Tun Tan Cheng Lock Institute of Social Studies (TCLI) conducts research on Malaysia's history, society, governance, public policies, and international relations. It also organises talks and forums to encourage knowledge sharing and public discussion."
+      },
+      "30,29": {
+        "interactable": true,
+        "name": "DSA",
+        "text": "Need help with student life or campus activities? The Department of Student Affairs (DSA) supports students through clubs and societies, sports and recreation, counselling services, student activities, and general student support."
+      }
+    },
+    "collectibles": {
+      "10,29": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "19,24": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "9,19": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "19,13": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "26,8": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "35,4": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "9,5": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "8,13": {
+        "points": 10,
+        "respawnMode": "default"
+      }
+    },
+    "collectibleRespawnEnabled": true,
+    "collectibleRespawnDelaySec": 30,
+    "barrelPuzzles": [
+      {
+        "id": "puzzle-mxqy15pu-8v5",
+        "name": "Area #1",
+        "barrelStart": {
+          "x": 22,
+          "y": 30
+        },
+        "targetTile": {
+          "x": 27,
+          "y": 32
+        },
+        "zoneTiles": {
+          "22,30": true,
+          "21,29": true,
+          "21,30": true,
+          "21,31": true,
+          "21,32": true,
+          "22,32": true,
+          "23,32": true,
+          "24,32": true,
+          "25,32": true,
+          "26,32": true,
+          "27,32": true,
+          "28,32": true,
+          "28,31": true,
+          "27,31": true,
+          "26,31": true,
+          "25,31": true,
+          "24,31": true,
+          "23,31": true,
+          "22,31": true,
+          "23,30": true,
+          "24,30": true,
+          "25,30": true,
+          "26,30": true,
+          "27,30": true,
+          "28,30": true,
+          "27,29": true,
+          "26,29": true,
+          "25,29": true,
+          "24,29": true,
+          "23,29": true,
+          "22,29": true,
+          "28,29": true
+        },
+        "completionTitle": "Puzzle Completed!",
+        "completionMessage": "You pushed the barrel onto the target tile! The barrel is now locked in place until the puzzle is reset."
+      }
+    ],
+    "resetTargets": {},
+    "layerRoles": {
+      "1": "fg"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "floorId": "floor-4",
+  "floorNumber": 4,
+  "label": "4th Floor",
+  "rules": {
+    "defaultBackgroundCategory": "walkable",
+    "defaultForegroundCategory": "wall",
+    "npcRule": "solid",
+    "obstacleRule": "solid",
+    "wallWrap": false,
+    "customSpawn": {
+      "x": 1,
+      "y": 25
+    },
+    "tileCategories": {
+      "9:10:5": "npc",
+      "12:26:17": "walkable",
+      "12:26:16": "walkable",
+      "12:27:17": "walkable",
+      "12:28:17": "walkable",
+      "12:28:16": "walkable",
+      "14:4:1": "walkable",
+      "14:5:1": "walkable",
+      "14:4:2": "walkable",
+      "14:5:2": "walkable",
+      "7:2:12": "staircase",
+      "12:7:21": "walkable",
+      "12:7:22": "walkable",
+      "12:6:21": "walkable",
+      "12:6:22": "walkable",
+      "12:7:23": "walkable",
+      "12:6:23": "walkable",
+      "12:7:24": "walkable",
+      "12:6:24": "walkable",
+      "13:2:4": "wall",
+      "13:3:4": "wall"
+    },
+    "coordOverrides": {
+      "15,4": "walkable",
+      "15,5": "walkable",
+      "5,22": "wall"
+    },
+    "npcDialogues": {
+      "0,15": {
+        "interactable": true,
+        "name": "Where can I collect my student ID card?",
+        "text": "You can collect your student ID card from the designated Student Affairs / student service counter. Check the university's collection instructions for the assigned location."
+      },
+      "16,22": {
+        "interactable": true,
+        "name": "Where can I pay my tuition fees?",
+        "text": "You can pay your tuition fees through UTAR's designated online payment system called UTAR Portal."
+      },
+      "21,10": {
+        "interactable": true,
+        "name": "How do I participate in timetable bidding?",
+        "text": "Log in to the UTAR student portal and access the timetable bidding system during the designated bidding period. Select your preferred class slots and submit your choices before the deadline."
+      },
+      "24,2": {
+        "interactable": true,
+        "name": "Where can I print or photocopy documents?",
+        "text": "You can look for printing and photocopying services at designated campus printing shops or facilities. Though usually at 3A Floor."
+      },
+      "15,6": {
+        "interactable": true,
+        "name": "What should I do if I lose my student ID card?",
+        "text": "Report the loss to the relevant UTAR department, such as Student Affairs, and follow the procedures for applying for a replacement card."
+      },
+      "9,9": {
+        "interactable": true,
+        "name": "Where can I check my examination timetable?",
+        "text": "You can check your examination timetable through the UTAR student portal. Look for the examination information section to view your examination dates, times, and venues."
+      }
+    },
+    "collectibles": {
+      "0,20": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "14,18": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "23,24": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "24,14": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "17,10": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "3,11": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "3,4": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "12,5": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "23,4": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "7,15": {
+        "points": 10,
+        "respawnMode": "default"
+      }
+    },
+    "collectibleRespawnEnabled": true,
+    "collectibleRespawnDelaySec": 30,
+    "barrelPuzzles": [],
+    "resetTargets": {}
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "floorId": "floor-2",
+  "floorNumber": 2,
+  "label": "2nd Floor",
+  "rules": {
+    "defaultBackgroundCategory": "walkable",
+    "defaultForegroundCategory": "wall",
+    "npcRule": "solid",
+    "obstacleRule": "solid",
+    "wallWrap": false,
+    "customSpawn": null,
+    "tileCategories": {
+      "48:2:12": "staircase",
+      "50:3:9": "wall",
+      "50:1:3": "obstacle",
+      "50:2:3": "obstacle",
+      "50:7:5": "obstacle",
+      "50:11:8": "walkable",
+      "50:11:9": "walkable",
+      "50:10:9": "walkable",
+      "50:9:9": "walkable",
+      "50:9:8": "walkable",
+      "50:10:8": "walkable",
+      "50:10:7": "walkable",
+      "50:9:7": "walkable",
+      "48:24:12": "npc"
+    },
+    "coordOverrides": {
+      "5,7": "obstacle",
+      "5,8": "wall",
+      "4,8": "obstacle",
+      "4,7": "obstacle",
+      "4,6": "obstacle",
+      "3,6": "obstacle",
+      "3,7": "obstacle",
+      "3,8": "obstacle",
+      "2,7": "obstacle",
+      "2,6": "wall"
+    },
+    "npcDialogues": {
+      "9,7": {
+        "interactable": true,
+        "name": "Bald guy",
+        "text": "Nice place to chill."
+      }
+    },
+    "collectibles": {
+      "8,9": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "2,8": {
+        "points": 10,
+        "respawnMode": "default"
+      },
+      "10,4": {
+        "points": 10,
+        "respawnMode": "default"
+      }
+    },
+    "collectibleRespawnEnabled": true,
+    "collectibleRespawnDelaySec": 30,
+    "barrelPuzzles": [],
+    "resetTargets": {}
+  }
+}
