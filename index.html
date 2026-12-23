@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Multi-Level Tilemap Snake</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,7 +65,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
       z-index: 30;
     }
 
@@ -168,7 +168,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 12px;
+      padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
       overflow-x: auto;
       scrollbar-width: thin;
       z-index: 25;
@@ -235,7 +235,7 @@
     .stage-top-left {
       position: absolute;
       top: 10px;
-      left: 10px;
+      left: max(10px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -260,7 +260,7 @@
     .stage-top-right {
       position: absolute;
       top: 10px;
-      right: 10px;
+      right: max(10px, env(safe-area-inset-right));
       display: flex;
       align-items: center;
       gap: 4px;
@@ -284,7 +284,7 @@
 
     .context-bar {
       position: absolute;
-      bottom: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -294,7 +294,7 @@
       justify-content: center;
       z-index: 15;
       pointer-events: none;
-      max-width: calc(100% - 24px);
+      max-width: calc(100% - 260px);
     }
     .context-bar .btn {
       pointer-events: auto;
@@ -327,34 +327,130 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.warn { border-color: var(--amber-bright); color: #fef3c7; }
 
-    /* Mobile D-Pad */
+    /* Two-Handed Touch Controls (Left D-Pad + Right Interact Button) */
+    .touch-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .touch-controls.hidden { display: none; }
+
     .dpad {
       position: absolute;
-      bottom: 14px;
-      right: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: max(14px, env(safe-area-inset-left));
       display: grid;
-      grid-template-columns: repeat(3, 36px);
-      grid-template-rows: repeat(3, 36px);
-      gap: 3px;
-      z-index: 12;
-      opacity: 0.86;
+      grid-template-columns: repeat(3, 44px);
+      grid-template-rows: repeat(3, 44px);
+      gap: 4px;
+      opacity: 0.88;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
     }
-    .dpad.hidden { display: none; }
     .dpad button {
-      border-radius: 8px;
-      border: 1px solid rgba(52, 105, 83, 0.9);
+      border-radius: 10px;
+      border: 1px solid rgba(52, 105, 83, 0.92);
       background: rgba(19, 41, 32, 0.88);
       color: var(--text);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+      transition: background 0.08s ease, transform 0.06s ease;
     }
-    .dpad button:active { background: var(--emerald); }
+    .dpad button:active {
+      background: var(--emerald);
+      border-color: var(--emerald-bright);
+      transform: scale(0.94);
+    }
     .dpad .empty { visibility: hidden; }
+    .dpad-center {
+      width: 24px;
+      height: 24px;
+      align-self: center;
+      justify-self: center;
+      border-radius: 50%;
+      background: rgba(19, 41, 32, 0.65);
+      border: 1px solid rgba(52, 105, 83, 0.55);
+      pointer-events: none;
+    }
+
+    .action-pad {
+      position: absolute;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      right: max(18px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.92;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    .action-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 105, 83, 0.95);
+      background: rgba(19, 41, 32, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.06s ease, box-shadow 0.14s ease;
+    }
+    .action-btn:active {
+      transform: scale(0.93);
+      background: var(--emerald);
+      border-color: var(--emerald-bright);
+    }
+    .action-btn.ready {
+      background: rgba(6, 95, 70, 0.94);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.24), 0 6px 18px rgba(0, 0, 0, 0.42);
+    }
+    .action-btn.ready-amber {
+      background: rgba(146, 64, 14, 0.94);
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.22), 0 6px 18px rgba(0, 0, 0, 0.42);
+    }
+    .action-btn-key {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .action-btn-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .action-btn.ready .action-btn-label,
+    .action-btn.ready-amber .action-btn-label {
+      color: #fef3c7;
+    }
 
     /* Paused Watermark */
     .paused-badge {
@@ -389,6 +485,71 @@
     .badge.bg { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
     .badge.fg { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
 
+    /* Portrait Orientation Lock Overlay (Phones / Touch Devices) */
+    .rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.18), transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.14), transparent 45%),
+        rgba(9, 22, 17, 0.97);
+      backdrop-filter: blur(10px);
+    }
+    .rotate-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .rotate-phone-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rotate-phone-svg {
+      animation: rotatePhoneHint 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes rotatePhoneHint {
+      0%, 20% { transform: rotate(0deg); }
+      55%, 80% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .rotate-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rotate-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+      .rotate-overlay {
+        display: flex;
+      }
+    }
+
     /* Welcome Screen */
     .welcome-overlay {
       position: fixed;
@@ -415,7 +576,7 @@
     .welcome-card {
       width: 100%;
       max-width: 420px;
-      max-height: calc(100vh - 40px);
+      max-height: calc(100vh - 32px);
       overflow-y: auto;
       background: var(--bg-panel);
       border: 1px solid var(--border-strong);
@@ -546,7 +707,7 @@
     .modal {
       width: 100%;
       max-width: 480px;
-      max-height: calc(100vh - 48px);
+      max-height: calc(100vh - 36px);
       display: flex;
       flex-direction: column;
       background: var(--bg-panel);
@@ -627,15 +788,51 @@
 
     @media (max-width: 900px) {
       .brand-title { font-size: 14px; }
-      .dpad { grid-template-columns: repeat(3, 32px); grid-template-rows: repeat(3, 32px); }
     }
-    @media (max-width: 600px) {
-      .topbar { padding: 6px 8px; gap: 5px; }
-      .btn { height: 28px; padding: 0 8px; font-size: 11px; }
-      select.ctrl { height: 28px; font-size: 11px; }
-      .pill { padding: 3px 7px; font-size: 10px; }
-      .welcome-card { padding: 24px 20px 20px; }
-      .welcome-title { font-size: 26px; }
+    /* Compact two-handed landscape phone styling */
+    @media (max-height: 500px) and (orientation: landscape) {
+      :root {
+        --topbar-h: 40px;
+        --floorbar-h: 30px;
+      }
+      .topbar {
+        padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+        gap: 5px;
+      }
+      .floorbar {
+        padding: 2px max(10px, env(safe-area-inset-right)) 2px max(10px, env(safe-area-inset-left));
+      }
+      .floor-tab { padding: 3px 8px; font-size: 11px; }
+      .btn { height: 26px; padding: 0 8px; font-size: 11px; }
+      select.ctrl { height: 26px; font-size: 11px; }
+      .pill { padding: 2px 7px; font-size: 10px; }
+      .dpad {
+        grid-template-columns: repeat(3, 40px);
+        grid-template-rows: repeat(3, 40px);
+        gap: 3px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(12px, env(safe-area-inset-left));
+      }
+      .dpad button { font-size: 14px; border-radius: 8px; }
+      .action-pad {
+        bottom: max(16px, env(safe-area-inset-bottom));
+        right: max(16px, env(safe-area-inset-right));
+      }
+      .action-btn { width: 62px; height: 62px; }
+      .action-btn-key { font-size: 18px; }
+      .context-bar { max-width: calc(100% - 230px); bottom: max(10px, env(safe-area-inset-bottom)); }
+      .context-bar .btn { height: 30px; font-size: 12px; padding: 0 11px; }
+      .welcome-overlay { padding: 10px; }
+      .welcome-card { padding: 14px 20px; max-width: 460px; }
+      .welcome-emblem { width: 46px; height: 46px; margin-bottom: 8px; }
+      .welcome-emblem svg { width: 32px; height: 32px; }
+      .welcome-pill { margin-bottom: 6px; }
+      .welcome-title { font-size: 22px; margin-bottom: 4px; }
+      .welcome-subtitle { font-size: 12px; margin-bottom: 10px; }
+      .welcome-hints { margin-bottom: 12px; }
+      .welcome-actions { flex-direction: row; }
+      .welcome-btn-start, .welcome-btn-credits { height: 36px; font-size: 13px; }
+      .welcome-foot-note { display: none; }
     }
   </style>
 </head>
@@ -661,9 +858,7 @@
         <button class="btn primary" id="btnFloors" title="Select Floor">🪜 Floors</button>
         <select class="ctrl" id="speedSelect" title="Movement Speed">
           <option value="manual">Manual</option>
-          <option value="low">Low</option>
-          <option value="medium" selected>Medium</option>
-          <option value="high">High</option>
+          <option value="low" selected>Low</option>
         </select>
         <button class="btn" id="btnPause" title="Pause / Resume (Space)">⏸</button>
         <button class="btn" id="btnReposition" title="Return to Floor Spawn (R)">Reposition</button>
@@ -682,7 +877,7 @@
       <div class="stage-top-left">
         <div class="mini-chip">
           <strong id="chipFloorLabel">Ground Floor</strong>
-          <span id="chipStatus">MEDIUM</span>
+          <span id="chipStatus">LOW</span>
         </div>
       </div>
 
@@ -690,7 +885,7 @@
         <button class="icon-btn" id="btnZoomOut" title="Zoom Out">−</button>
         <button class="icon-btn" id="btnZoomFit" title="Fit Map">⊡</button>
         <button class="icon-btn" id="btnZoomIn" title="Zoom In">+</button>
-        <button class="icon-btn" id="btnToggleDpad" title="Toggle D-Pad">✛</button>
+        <button class="icon-btn" id="btnToggleDpad" title="Toggle Touch Controls">✛</button>
       </div>
 
       <div class="paused-badge" id="pausedBadge">PAUSED</div>
@@ -700,20 +895,49 @@
       <!-- Contextual Gameplay Prompts (Talk / Reset Puzzle / Stairs) -->
       <div class="context-bar" id="contextBar"></div>
 
-      <!-- On-screen Touch D-Pad -->
-      <div class="dpad" id="dpad" aria-label="Touch Directional Pad">
-        <span class="empty"></span>
-        <button type="button" data-dir="up" aria-label="Move Up">▲</button>
-        <span class="empty"></span>
-        <button type="button" data-dir="left" aria-label="Move Left">◀</button>
-        <button type="button" id="dpadAction" aria-label="Interact">E</button>
-        <button type="button" data-dir="right" aria-label="Move Right">▶</button>
-        <span class="empty"></span>
-        <button type="button" data-dir="down" aria-label="Move Down">▼</button>
-        <span class="empty"></span>
+      <!-- Two-Handed On-Screen Touch Controls -->
+      <div class="touch-controls" id="touchControls">
+        <!-- Left-Hand Movement D-Pad -->
+        <div class="dpad" id="dpad" aria-label="Touch Movement Pad">
+          <span class="empty"></span>
+          <button type="button" data-dir="up" aria-label="Move Up">▲</button>
+          <span class="empty"></span>
+          <button type="button" data-dir="left" aria-label="Move Left">◀</button>
+          <span class="dpad-center" aria-hidden="true"></span>
+          <button type="button" data-dir="right" aria-label="Move Right">▶</button>
+          <span class="empty"></span>
+          <button type="button" data-dir="down" aria-label="Move Down">▼</button>
+          <span class="empty"></span>
+        </div>
+
+        <!-- Right-Hand Interact Button -->
+        <div class="action-pad" id="actionPad" aria-label="Touch Interact Control">
+          <button type="button" class="action-btn" id="dpadAction" aria-label="Interact">
+            <span class="action-btn-key">E</span>
+            <span class="action-btn-label" id="actionBtnLabel">ACT</span>
+          </button>
+        </div>
       </div>
     </main>
   </div>
+
+  <!-- Portrait Orientation Lock Overlay (Two-Handed Landscape Required on Phones) -->
+  <section class="rotate-overlay" id="rotateOverlay" role="alertdialog" aria-modal="true" aria-labelledby="rotateTitle">
+    <div class="rotate-card">
+      <div class="rotate-phone-wrap" aria-hidden="true">
+        <svg class="rotate-phone-svg" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="4" width="18" height="32" rx="3.5" stroke="#10b981" stroke-width="2.5" fill="#132920"/>
+          <line x1="17" y1="31.5" x2="23" y2="31.5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="8.5" r="1.2" fill="#6ee7b7"/>
+        </svg>
+      </div>
+      <div class="welcome-pill">Two-Handed Landscape</div>
+      <h2 class="rotate-title" id="rotateTitle">Rotate Your Phone</h2>
+      <p class="rotate-desc">
+        Turn your device sideways to play. Movement keys are on the left and the Interact button is on the right.
+      </p>
+    </div>
+  </section>
 
   <!-- Welcome Screen Overlay -->
   <section class="welcome-overlay" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -743,8 +967,8 @@
         Explore every floor, collect apples, chat with NPCs, and push barrels onto the glowing gold targets.
       </p>
       <div class="welcome-hints">
-        <span class="welcome-hint"><strong>WASD / Arrows</strong> Move</span>
-        <span class="welcome-hint"><strong>E</strong> Interact</span>
+        <span class="welcome-hint"><strong>WASD / Left Pad</strong> Move</span>
+        <span class="welcome-hint"><strong>E / Right Button</strong> Interact</span>
         <span class="welcome-hint"><strong>Space</strong> Pause</span>
       </div>
       <div class="welcome-actions">
@@ -829,8 +1053,8 @@
       <div class="modal-body">
         <p style="margin-top:0;">Explore every floor, collect apples, talk to NPCs, and push barrels onto the glowing gold targets.</p>
         <ul style="margin:0;padding-left:18px;line-height:1.85;font-size:13px;">
-          <li><strong>Move / Push Barrel:</strong> Arrow Keys, WASD, Swipe, or on-screen D-Pad</li>
-          <li><strong>Talk / Reset Pad / Use Stairs:</strong> E, Enter, click the tile, or tap the prompt button</li>
+          <li><strong>Move / Push Barrel:</strong> Arrow Keys, WASD, Swipe, or left-hand D-Pad</li>
+          <li><strong>Talk / Reset Pad / Use Stairs:</strong> E, Enter, right-hand Interact button, or click the tile</li>
           <li><strong>Pause / Resume:</strong> Space</li>
           <li><strong>Return to Floor Spawn:</strong> R</li>
           <li><strong>Floor Menu:</strong> Click <em>Floors</em> or step on a staircase tile</li>
@@ -857,8 +1081,6 @@
     const MANUAL_DEBOUNCE_MS = 90;
     const SPEED_INTERVALS = {
       low: 220,
-      medium: 145,
-      high: 85,
       manual: Infinity
     };
     const DEFAULT_PUZZLE_TITLE = "Puzzle Solved!";
@@ -866,6 +1088,25 @@
     const VALID_CATEGORIES = new Set(["walkable", "wall", "obstacle", "npc", "staircase", "puzzle_reset"]);
     // Only player preferences (speed & mute) are stored locally — zero map or rule data.
     const STORAGE_SETTINGS_KEY = "snake_player_settings_v1";
+
+    // =========================================================================
+    // Orientation Lock Helpers (Two-Handed Landscape on Touch Devices)
+    // =========================================================================
+    const portraitTouchMQ = window.matchMedia
+      ? window.matchMedia("(orientation: portrait) and (hover: none) and (pointer: coarse)")
+      : { matches: false };
+
+    function isPortraitBlocked() {
+      return Boolean(portraitTouchMQ && portraitTouchMQ.matches);
+    }
+
+    function tryLockLandscape() {
+      try {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.lock === "function") {
+          window.screen.orientation.lock("landscape").catch(() => {});
+        }
+      } catch (_) {}
+    }
 
     // =========================================================================
     // Safe Settings Storage & Asset Path Encoding
@@ -1119,7 +1360,7 @@
     let FLOORS = [];
     let activeFloorId = "";
     let totalScore = 0;
-    let speedMode = "medium";
+    let speedMode = "low";
     let gameStarted = false;
     let isPaused = false;
     let snake = [];
@@ -1127,6 +1368,7 @@
     let pendingDir = null;
     let lastManualMoveTs = 0;
     let lastAutoTickTs = 0;
+    let lastFrameTs = 0;
     let bumpOffset = { x: 0, y: 0 };
 
     const camera = { zoom: 1, manualZoom: false, offsetX: 0, offsetY: 0, tileSize: 32 };
@@ -1997,7 +2239,7 @@
 
     function attemptStep(dir) {
       const floor = getActiveFloor();
-      if (!floor || !gameStarted || isPaused || isAnyModalOpen() || !snake.length) return false;
+      if (!floor || !gameStarted || isPaused || isAnyModalOpen() || isPortraitBlocked() || !snake.length) return false;
 
       const head = snake[0];
       let nx = head.x + dir.x;
@@ -2123,6 +2365,7 @@
     }
 
     function triggerPrimaryContextAction() {
+      if (!gameStarted || isPortraitBlocked() || isAnyModalOpen()) return;
       const floor = getActiveFloor();
       if (!floor) return;
       const info = findNearbyContext(floor);
@@ -2137,8 +2380,82 @@
     }
 
     // =========================================================================
-    // Canvas Rendering
+    // Camera & Canvas Rendering
     // =========================================================================
+    function computeFitTileSize(floor, stageW, stageH) {
+      const pad = 28;
+      const cw = Math.max(1, stageW - pad * 2);
+      const ch = Math.max(1, stageH - pad * 2);
+      return Math.max(4, Math.min(96, Math.floor(Math.min(cw / floor.map.width, ch / floor.map.height))));
+    }
+
+    function getRenderTileSize() {
+      return Math.max(4, Math.round(camera.tileSize * camera.zoom));
+    }
+
+    function updateCamera(immediate = false, dt = 0.016) {
+      const floor = getActiveFloor();
+      const rect = document.getElementById("stage").getBoundingClientRect();
+      if (!floor || !rect.width || !rect.height) return;
+
+      const size = getRenderTileSize();
+      const mapW = floor.map.width * size;
+      const mapH = floor.map.height * size;
+      const stageW = rect.width;
+      const stageH = rect.height;
+      const pad = 24;
+
+      const fitsWidth = mapW <= stageW;
+      const fitsHeight = mapH <= stageH;
+      const isFullMapVisible = fitsWidth && fitsHeight;
+
+      let targetX = (stageW - mapW) / 2;
+      let targetY = (stageH - mapH) / 2;
+
+      // Follow the player whenever the map is larger than the viewport (e.g., zoomed in).
+      // Only stop following when the full map fits completely in the viewport.
+      if (!isFullMapVisible && snake.length > 0) {
+        const head = snake[0];
+        if (!fitsWidth) {
+          const playerWorldX = (head.x + 0.5) * size;
+          const desiredX = stageW / 2 - playerWorldX;
+          const minX = stageW - mapW - pad;
+          const maxX = pad;
+          targetX = Math.max(minX, Math.min(maxX, desiredX));
+        }
+        if (!fitsHeight) {
+          const playerWorldY = (head.y + 0.5) * size;
+          const desiredY = stageH / 2 - playerWorldY;
+          const minY = stageH - mapH - pad;
+          const maxY = pad;
+          targetY = Math.max(minY, Math.min(maxY, desiredY));
+        }
+      }
+
+      if (immediate) {
+        camera.offsetX = targetX;
+        camera.offsetY = targetY;
+      } else {
+        const smooth = 1 - Math.exp(-12 * dt);
+        camera.offsetX += (targetX - camera.offsetX) * smooth;
+        camera.offsetY += (targetY - camera.offsetY) * smooth;
+        if (Math.abs(targetX - camera.offsetX) < 0.25) camera.offsetX = targetX;
+        if (Math.abs(targetY - camera.offsetY) < 0.25) camera.offsetY = targetY;
+      }
+    }
+
+    function setCameraZoom(nextZoom) {
+      const clamped = Math.max(0.5, Math.min(6, nextZoom));
+      if (Math.abs(clamped - 1) < 0.03) {
+        camera.zoom = 1;
+        camera.manualZoom = false;
+      } else {
+        camera.zoom = clamped;
+        camera.manualZoom = true;
+      }
+      updateCamera(true);
+    }
+
     function resizeCanvas() {
       const stage = document.getElementById("stage");
       const rect = stage.getBoundingClientRect();
@@ -2146,21 +2463,22 @@
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!camera.manualZoom) fitCameraToFloor();
+      const floor = getActiveFloor();
+      if (floor && rect.width && rect.height) {
+        camera.tileSize = computeFitTileSize(floor, rect.width, rect.height);
+        if (!camera.manualZoom) camera.zoom = 1;
+        updateCamera(true);
+      }
     }
 
     function fitCameraToFloor() {
       const floor = getActiveFloor();
       const rect = document.getElementById("stage").getBoundingClientRect();
       if (!floor || !rect.width || !rect.height) return;
-      const pad = 28;
-      const cw = Math.max(1, rect.width - pad * 2);
-      const ch = Math.max(1, rect.height - pad * 2);
-      camera.tileSize = Math.max(14, Math.min(56, Math.floor(Math.min(cw / floor.map.width, ch / floor.map.height))));
+      camera.tileSize = computeFitTileSize(floor, rect.width, rect.height);
       camera.zoom = 1;
       camera.manualZoom = false;
-      camera.offsetX = Math.floor((rect.width - floor.map.width * camera.tileSize) / 2);
-      camera.offsetY = Math.floor((rect.height - floor.map.height * camera.tileSize) / 2);
+      updateCamera(true);
     }
 
     function drawProceduralTile(x, y, size, cell) {
@@ -2349,6 +2667,9 @@
     }
 
     function renderFrame(now) {
+      const dt = lastFrameTs ? Math.min(0.05, (now - lastFrameTs) / 1000) : 0.016;
+      lastFrameTs = now;
+
       const floor = getActiveFloor();
       const stageRect = document.getElementById("stage").getBoundingClientRect();
       ctx.clearRect(0, 0, stageRect.width, stageRect.height);
@@ -2370,7 +2691,7 @@
         if (respawnedAny) updateHud();
 
         const interval = SPEED_INTERVALS[speedMode];
-        if (!gameStarted || isPaused || isAnyModalOpen()) {
+        if (!gameStarted || isPaused || isAnyModalOpen() || isPortraitBlocked()) {
           lastAutoTickTs = now;
         } else if (Number.isFinite(interval) && now - lastAutoTickTs >= interval) {
           lastAutoTickTs = now;
@@ -2378,6 +2699,8 @@
           pendingDir = null;
           attemptStep(d);
         }
+
+        updateCamera(false, dt);
       }
 
       if (!floor) {
@@ -2385,7 +2708,7 @@
         return;
       }
 
-      const size = Math.max(8, Math.round(camera.tileSize * camera.zoom));
+      const size = getRenderTileSize();
       const ox = Math.round(camera.offsetX + bumpOffset.x);
       const oy = Math.round(camera.offsetY + bumpOffset.y);
       const mapW = floor.map.width * size;
@@ -2511,9 +2834,9 @@
       const floor = getActiveFloor();
       if (!floor) return null;
       const rect = canvas.getBoundingClientRect();
-      const size = Math.max(8, Math.round(camera.tileSize * camera.zoom));
-      const x = Math.floor((clientX - rect.left - camera.offsetX) / size);
-      const y = Math.floor((clientY - rect.top - camera.offsetY) / size);
+      const size = getRenderTileSize();
+      const x = Math.floor((clientX - rect.left - Math.round(camera.offsetX)) / size);
+      const y = Math.floor((clientY - rect.top - Math.round(camera.offsetY)) / size);
       if (x < 0 || y < 0 || x >= floor.map.width || y >= floor.map.height) return null;
       return { x, y };
     }
@@ -2594,10 +2917,18 @@
 
     function updateContextBar() {
       const bar = document.getElementById("contextBar");
+      const actionBtn = document.getElementById("dpadAction");
+      const actionLabel = document.getElementById("actionBtnLabel");
       bar.innerHTML = "";
+      if (actionBtn) {
+        actionBtn.classList.remove("ready", "ready-amber");
+      }
+      if (actionLabel) actionLabel.textContent = "ACT";
+
       const floor = getActiveFloor();
       if (!floor) return;
       const info = findNearbyContext(floor);
+
       if (info.npc) {
         const b = document.createElement("button");
         b.className = "btn primary";
@@ -2622,6 +2953,19 @@
         b.addEventListener("click", openFloorModal);
         bar.appendChild(b);
       }
+
+      if (actionBtn && actionLabel) {
+        if (info.npc) {
+          actionBtn.classList.add("ready");
+          actionLabel.textContent = "TALK";
+        } else if (info.resetArea) {
+          actionBtn.classList.add("ready-amber");
+          actionLabel.textContent = "RESET";
+        } else if (info.onStairs) {
+          actionBtn.classList.add("ready");
+          actionLabel.textContent = "STAIRS";
+        }
+      }
     }
 
     function isAnyModalOpen() {
@@ -2633,6 +2977,7 @@
     function startGame() {
       if (gameStarted) return;
       gameStarted = true;
+      tryLockLandscape();
       const welcome = document.getElementById("welcomeScreen");
       welcome.classList.add("hidden");
       welcome.setAttribute("aria-hidden", "true");
@@ -2683,7 +3028,7 @@
     const dirMap = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 
     function setDirectionInput(dir) {
-      if (!dir || !gameStarted) return;
+      if (!dir || !gameStarted || isPortraitBlocked()) return;
       if (speedMode === "manual") {
         const now = performance.now();
         if (now - lastManualMoveTs < MANUAL_DEBOUNCE_MS) return;
@@ -2705,6 +3050,7 @@
     document.getElementById("btnFloors").addEventListener("click", openFloorModal);
     document.getElementById("btnHelp").addEventListener("click", () => openModal("helpModal"));
     document.getElementById("speedSelect").addEventListener("change", (e) => {
+      if (SPEED_INTERVALS[e.target.value] === undefined) return;
       speedMode = e.target.value;
       safeStorageSet(STORAGE_SETTINGS_KEY, JSON.stringify({ speedMode, soundMuted }));
       lastAutoTickTs = performance.now();
@@ -2730,16 +3076,15 @@
       safeStorageSet(STORAGE_SETTINGS_KEY, JSON.stringify({ speedMode, soundMuted }));
     });
     document.getElementById("btnZoomIn").addEventListener("click", () => {
-      camera.manualZoom = true;
-      camera.zoom = Math.min(3, camera.zoom * 1.18);
+      setCameraZoom(camera.zoom * 1.25);
     });
     document.getElementById("btnZoomOut").addEventListener("click", () => {
-      camera.manualZoom = true;
-      camera.zoom = Math.max(0.45, camera.zoom / 1.18);
+      const target = camera.zoom / 1.25;
+      setCameraZoom(camera.zoom > 1 && target < 1.03 ? 1 : target);
     });
     document.getElementById("btnZoomFit").addEventListener("click", fitCameraToFloor);
     document.getElementById("btnToggleDpad").addEventListener("click", () => {
-      document.getElementById("dpad").classList.toggle("hidden");
+      document.getElementById("touchControls").classList.toggle("hidden");
     });
 
     document.querySelectorAll("#dpad [data-dir]").forEach((btn) => {
@@ -2748,10 +3093,20 @@
         setDirectionInput(dirMap[btn.dataset.dir]);
       });
     });
-    document.getElementById("dpadAction").addEventListener("click", triggerPrimaryContextAction);
+    document.getElementById("dpadAction").addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      triggerPrimaryContextAction();
+    });
 
     // Canvas interaction (click NPCs, reset pads, and stairs only — no editing)
     let touchStart = null;
+    canvas.addEventListener("wheel", (e) => {
+      if (!gameStarted || isAnyModalOpen()) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+      const target = camera.zoom * factor;
+      setCameraZoom(camera.zoom > 1 && factor < 1 && target < 1.03 ? 1 : target);
+    }, { passive: false });
     canvas.addEventListener("mousemove", (e) => {
       const floor = getActiveFloor();
       const pt = clientToTile(e.clientX, e.clientY);
@@ -2759,7 +3114,7 @@
     });
     canvas.addEventListener("mouseleave", () => { canvas.style.cursor = "default"; });
     canvas.addEventListener("click", (e) => {
-      if (!gameStarted) return;
+      if (!gameStarted || isPortraitBlocked()) return;
       const floor = getActiveFloor();
       const pt = clientToTile(e.clientX, e.clientY);
       if (!floor || !pt) return;
@@ -2780,11 +3135,11 @@
       }
     });
     canvas.addEventListener("touchstart", (e) => {
-      if (!gameStarted) return;
+      if (!gameStarted || isPortraitBlocked()) return;
       if (e.touches.length === 1) touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
     canvas.addEventListener("touchend", (e) => {
-      if (!gameStarted || !touchStart || !e.changedTouches.length) return;
+      if (!gameStarted || isPortraitBlocked() || !touchStart || !e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - touchStart.x;
       const dy = e.changedTouches[0].clientY - touchStart.y;
       touchStart = null;
@@ -2801,6 +3156,7 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (isPortraitBlocked()) return;
       const tag = (e.target?.tagName || "").toUpperCase();
       if (tag === "SELECT" && e.key === "Escape") { e.target.blur(); return; }
       if (tag === "SELECT") return;
@@ -2837,6 +3193,10 @@
     const ro = new ResizeObserver(() => resizeCanvas());
     ro.observe(document.getElementById("stage"));
     window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("orientationchange", () => setTimeout(resizeCanvas, 80));
+    if (portraitTouchMQ && typeof portraitTouchMQ.addEventListener === "function") {
+      portraitTouchMQ.addEventListener("change", () => resizeCanvas());
+    }
 
     // =========================================================================
     // Boot
@@ -2848,7 +3208,6 @@
           const s = JSON.parse(saved);
           if (s.speedMode && SPEED_INTERVALS[s.speedMode] !== undefined) {
             speedMode = s.speedMode;
-            document.getElementById("speedSelect").value = speedMode;
           }
           if (typeof s.soundMuted === "boolean") {
             soundMuted = s.soundMuted;
@@ -2856,6 +3215,7 @@
           }
         } catch (_) {}
       }
+      document.getElementById("speedSelect").value = speedMode;
 
       const loadedManifest = await loadFloorsFromManifest();
       if (!loadedManifest) {
